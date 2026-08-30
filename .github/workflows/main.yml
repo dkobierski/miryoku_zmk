@@ -5,6 +5,9 @@ name: 'Main'
 on:
   workflow_call:
     inputs:
+      build_image:
+        type: string
+        default: 'zmkfirmware/zmk-build-arm:stable'
       board:
         type: string
         default: '["default"]'
@@ -50,7 +53,7 @@ jobs:
   main:
     runs-on: ubuntu-latest
     container:
-      image: zmkfirmware/zmk-build-arm:stable
+      image: ${{ inputs.build_image }}
     strategy:
       fail-fast: false
       matrix:
@@ -372,4 +375,3 @@ jobs:
         with:
           name: ${{ steps.main.outputs.run_name }}
           path: ${{ steps.main.outputs.artifact_dir }}
-

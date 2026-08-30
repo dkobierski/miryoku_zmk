@@ -1,0 +1,20 @@
+name: 'Build Corne 42 Hyper - ZMK v0.3.0'
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - corne42-hyper-zmk-v0.3.0
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/main.yml
+    with:
+      build_image: 'zmkfirmware/zmk-build-arm:3.5'
+      board: '["nice_nano_v2"]'
+      shield: '["corne_left nice_view_adapter nice_view","corne_right nice_view_adapter nice_view"]'
+      alphas: '["QWERTY"]'
+      nav: '["vi"]'
+      branches: '["zmkfirmware/zmk/v0.3.0"]'
