@@ -9,6 +9,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL = "a1f1eae0666b7b33ad789b10822297169754a349"
 MAPPING = "miryoku/mapping/42/corne.h"
+OUTER_BINDINGS = {
+    0: ("kp", "F13"),
+    12: ("kp", "LC(LS(LA(LGUI)))"),
+    24: ("kp", "F14"),
+    11: ("kp", "F15"),
+    23: ("kp", "LC(LS(LA(LGUI)))"),
+    35: ("kp", "F16"),
+}
 
 
 def expanded_layers(mapping, options):
@@ -45,11 +53,9 @@ assert len(current) == 10 and current.keys() == baseline.keys()
 for name, bindings in current.items():
     assert len(bindings) == 42, (name, len(bindings))
     for position, binding in enumerate(bindings):
-        expected = ("kp", "LC(LS(LA(LGUI)))") if position in (12, 23) else baseline[name][position]
+        expected = OUTER_BINDINGS.get(position, baseline[name][position])
         assert binding == expected, (name, position, binding, expected)
-    for position in (0, 11, 24, 35):
-        assert bindings[position] == ("none", ""), (name, position)
-    print(f"PASS {name}: 36 original bindings preserved, 2 Hyper keys, 4 unused keys")
+    print(f"PASS {name}: 36 original bindings preserved, 2 Hyper keys, F13-F16")
 
 assert current["MEDIA"][22] == ("ext_power", "EP_TOG")
 assert current["BASE"][36] == ("u_lt", "6 ESC")

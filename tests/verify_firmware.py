@@ -34,8 +34,8 @@ def verify(build_dir, central):
         assert len(bindings) == 42, (name, len(bindings))
         for index in (12, 23):
             assert bindings[index] == ("kp", (0x070700E3,)), (name, index)
-        for index in (0, 11, 24, 35):
-            assert bindings[index] == ("none", ()), (name, index)
+        for index, keycode in {0: 0x70068, 24: 0x70069, 11: 0x7006A, 35: 0x7006B}.items():
+            assert bindings[index] == ("kp", (keycode,)), (name, index)
     assert [binding[1] for binding in layers["BASE"][1:6]] == [
         (0x70014,), (0x7001A,), (0x70008,), (0x70015,), (0x70017,),
     ]
@@ -59,7 +59,7 @@ def verify(build_dir, central):
         assert 0x26000 <= address < address + size <= 0xEC000
         addresses.append(address)
     assert addresses == list(range(0x26000, 0x26000 + count * 256, 256))
-    print(f"PASS {build_dir.name}: 10 layers, Hyper keys, display, pointing, role, and {count} UF2 blocks")
+    print(f"PASS {build_dir.name}: 10 layers, Hyper, F13-F16, display, pointing, role, and {count} UF2 blocks")
 
 
 if len(sys.argv) != 3:
